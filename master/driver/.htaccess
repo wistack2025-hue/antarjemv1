@@ -1,0 +1,19 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+
+
+RewriteRule ^login$ login.php [L,QSA]
+RewriteRule ^logout$ logout.php [L,QSA]
+RewriteRule ^auth$ auth.php [L,QSA]
+RewriteRule ^daftar$ daftar.php [L,QSA]
+RewriteRule ^proses$ proses.php [L,QSA]
+RewriteRule ^dashboard$ dashboard.php [L,QSA]
+RewriteRule ^verify-otp$ verify-otp.php [L,QSA]
+RewriteRule ^verify-otp-process$ verify-otp-process.php [L,QSA]
+RewriteRule ^daftarberhasil$ daftarberhasil.php [L,QSA]
+RewriteRule ^lupapassword$ lupapassword.php [L,QSA]
+ErrorDocument 404 /404.php
+
+RewriteRule ^([a-z]+)(|-(edit|update|add|insert|del|detail|detaildel))$ dashboard.php?page=$1$2 [L,QSA]

@@ -1,0 +1,8 @@
+[16-Sep-2025 07:51:22 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/ranj7473/public_html/antarjemput.id/driver/api/send-otp.php:89
+Stack trace:
+#0 {main}
+  thrown in /home/ranj7473/public_html/antarjemput.id/driver/api/send-otp.php on line 89
+[16-Sep-2025 07:52:26 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/ranj7473/public_html/antarjemput.id/driver/api/send-otp.php:89
+Stack trace:
+#0 {main}
+  thrown in /home/ranj7473/public_html/antarjemput.id/driver/api/send-otp.php on line 89

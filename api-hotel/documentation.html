@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Hotel Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #bdc3c7;
+            margin: 30px 0;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Hotel Documentation</h1>
+    <p>Base URL: https://leadapiv2.antarjemput.id/api-hotel/</p>
+    
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#ajhotels">API ajhotels</a></li>
+        <li><a href="#ajorders">API ajorders</a></li>
+        <li><a href="#ajlocations">API ajlocations</a></li>
+        <li><a href="#ajmatrix_price">API ajmatrix_price</a></li>
+        <li><a href="#ajzonas">API ajzonas</a></li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajhotels">API ajhotels</h2>
+    <p>Endpoint: api-ajhotels.php</p>
+    <p>Table: ajhotels</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data hotel</p>
+    <p>URL: api-ajhotels.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID hotel</li>
+        <li>kode_hotel (optional) - Kode hotel</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajhotels.php?id=1</p>
+    <p>Example: api-ajhotels.php?kode_hotel=AJH20251013001</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data hotel baru</p>
+    <p>URL: api-ajhotels.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_hotel</li>
+        <li>nama_hotel</li>
+        <li>alamat</li>
+        <li>telepon</li>
+        <li>email</li>
+        <li>username</li>
+        <li>password</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>kode_zona</li>
+        <li>kabupaten</li>
+        <li>kecamatan</li>
+        <li>desa</li>
+        <li>bintang</li>
+        <li>kode_referral</li>
+        <li>is_active</li>
+        <li>img</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data hotel</p>
+    <p>URL: api-ajhotels.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_hotel</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama_hotel</li>
+        <li>alamat</li>
+        <li>telepon</li>
+        <li>email</li>
+        <li>kode_zona</li>
+        <li>kabupaten</li>
+        <li>kecamatan</li>
+        <li>desa</li>
+        <li>bintang</li>
+        <li>username</li>
+        <li>password</li>
+        <li>is_active</li>
+        <li>img</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data hotel</p>
+    <p>URL: api-ajhotels.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_hotel</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajorders">API ajorders</h2>
+    <p>Endpoint: api-ajorders.php</p>
+    <p>Table: ajorders</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data orders</p>
+    <p>URL: api-ajorders.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID order</li>
+        <li>kode_booking (optional) - Kode booking</li>
+        <li>kode_hotel (optional) - Kode hotel</li>
+        <li>status_order (optional) - Status order</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajorders.php?kode_hotel=AJH20251013001</p>
+    <p>Example: api-ajorders.php?kode_hotel=AJH20251013001&status_order=Selesai</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data order baru</p>
+    <p>URL: api-ajorders.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_booking</li>
+        <li>idhotel</li>
+        <li>kode_hotel</li>
+        <li>nama_hotel</li>
+        <li>nama_customer</li>
+        <li>telepon_customer</li>
+        <li>kode_zona_asal</li>
+        <li>kode_zona_tujuan</li>
+        <li>lokasi_asal</li>
+        <li>lokasi_tujuan</li>
+        <li>alamat_asal</li>
+        <li>alamat_tujuan</li>
+        <li>tanggal_pickup</li>
+        <li>waktu_pickup</li>
+        <li>harga_driver</li>
+        <li>harga_hotel</li>
+        <li>platform_driver</li>
+        <li>kode_driver</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data order</p>
+    <p>URL: api-ajorders.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_booking</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data order</p>
+    <p>URL: api-ajorders.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_booking</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajlocations">API ajlocations</h2>
+    <p>Endpoint: api-ajlocations.php</p>
+    <p>Table: ajlocations</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data lokasi</p>
+    <p>URL: api-ajlocations.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID lokasi</li>
+        <li>kode_zona (optional) - Kode zona</li>
+        <li>kategori (optional) - Kategori lokasi</li>
+        <li>is_active (optional) - Status aktif</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajlocations.php?kode_zona=BADUNG</p>
+    <p>Example: api-ajlocations.php?kategori=Hotel</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data lokasi baru</p>
+    <p>URL: api-ajlocations.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>nama_lokasi</li>
+        <li>kode_zona</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>idzonas</li>
+        <li>alamat_detail</li>
+        <li>kategori</li>
+        <li>kabupaten</li>
+        <li>kecamatan</li>
+        <li>desa</li>
+        <li>is_active</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data lokasi</p>
+    <p>URL: api-ajlocations.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data lokasi</p>
+    <p>URL: api-ajlocations.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajmatrix_price">API ajmatrix_price</h2>
+    <p>Endpoint: api-ajmatrix_price.php</p>
+    <p>Table: ajmatrix_price</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data matrix harga</p>
+    <p>URL: api-ajmatrix_price.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID matrix</li>
+        <li>kode_zona_asal (optional) - Kode zona asal</li>
+        <li>kode_zona_tujuan (optional) - Kode zona tujuan</li>
+        <li>is_active (optional) - Status aktif</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajmatrix_price.php?kode_zona_asal=BDG022&kode_zona_tujuan=BDG021</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data matrix harga baru</p>
+    <p>URL: api-ajmatrix_price.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_matrix</li>
+        <li>kode_zona_asal</li>
+        <li>idzonas_asal</li>
+        <li>kode_zona_tujuan</li>
+        <li>idzonas_tujuan</li>
+        <li>harga_driver</li>
+        <li>komisi</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>kabupaten_asal</li>
+        <li>kecamatan_asal</li>
+        <li>desa_asal</li>
+        <li>kabupaten_tujuan</li>
+        <li>kecamatan_tujuan</li>
+        <li>desa_tujuan</li>
+        <li>is_active</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data matrix harga</p>
+    <p>URL: api-ajmatrix_price.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data matrix harga</p>
+    <p>URL: api-ajmatrix_price.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajzonas">API ajzonas</h2>
+    <p>Endpoint: api-ajzonas.php</p>
+    <p>Table: ajzonas</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data zona</p>
+    <p>URL: api-ajzonas.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID zona</li>
+        <li>kode_zona (optional) - Kode zona</li>
+        <li>uuid_zona (optional) - UUID zona</li>
+        <li>kabupaten (optional) - Nama kabupaten</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajzonas.php</p>
+    <p>Example: api-ajzonas.php?id=1</p>
+    <p>Example: api-ajzonas.php?kode_zona=BDG023</p>
+    <p>Example: api-ajzonas.php?kabupaten=Badung</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data zona baru</p>
+    <p>URL: api-ajzonas.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_zona</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>uuid_zona (akan dibuat otomatis jika tidak diisi)</li>
+        <li>kabupaten</li>
+        <li>kecamatan</li>
+        <li>desa</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data zona</p>
+    <p>URL: api-ajzonas.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>uuid_zona</li>
+        <li>kode_zona</li>
+        <li>kabupaten</li>
+        <li>kecamatan</li>
+        <li>desa</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data zona</p>
+    <p>URL: api-ajzonas.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2>Response Format</h2>
+    <p>Semua response menggunakan format JSON dengan struktur:</p>
+    <pre>
+{
+    "status": "success" atau "error",
+    "message": "Pesan response",
+    "data": {...} atau [...],
+    "count": jumlah data (untuk GET list)
+}
+    </pre>
+    
+    <h2>Error Codes</h2>
+    <ul>
+        <li>200 - Success</li>
+        <li>201 - Created</li>
+        <li>400 - Bad Request</li>
+        <li>404 - Not Found</li>
+        <li>405 - Method Not Allowed</li>
+        <li>500 - Internal Server Error</li>
+    </ul>
+    
+</body>
+</html>
+

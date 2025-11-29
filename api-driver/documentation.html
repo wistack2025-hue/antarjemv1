@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Driver Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #bdc3c7;
+            margin: 30px 0;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Driver Documentation</h1>
+    <p>Base URL: https://leadapiv2.antarjemput.id/api-driver/</p>
+    
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#ajdrivers">API ajdrivers</a></li>
+        <li><a href="#ajprofil">API ajprofil</a></li>
+        <li><a href="#ajverifikasi">API ajverifikasi</a></li>
+        <li><a href="#ajvehicle_types">API ajvehicle_types</a></li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajdrivers">API ajdrivers</h2>
+    <p>Endpoint: api-ajdrivers.php</p>
+    <p>Table: ajdrivers</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data driver</p>
+    <p>URL: api-ajdrivers.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID driver</li>
+        <li>kode_driver (optional) - Kode driver</li>
+        <li>telepon (optional) - Nomor telepon</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajdrivers.php?id=1</p>
+    <p>Example: api-ajdrivers.php?kode_driver=AJD20251024001</p>
+    <p>Example: api-ajdrivers.php?telepon=6282144795760</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data driver baru</p>
+    <p>URL: api-ajdrivers.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>nama</li>
+        <li>telepon</li>
+        <li>password</li>
+        <li>jenis_kendaraan</li>
+        <li>nomor_unit</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>kode_driver</li>
+        <li>tanggal_daftar</li>
+        <li>akun_verifikasi</li>
+        <li>status_akun</li>
+        <li>kode_referral</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data driver</p>
+    <p>URL: api-ajdrivers.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_driver</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama</li>
+        <li>telepon</li>
+        <li>password</li>
+        <li>jenis_kendaraan</li>
+        <li>nomor_unit</li>
+        <li>akun_verifikasi</li>
+        <li>status_akun</li>
+        <li>kode_referral</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data driver</p>
+    <p>URL: api-ajdrivers.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_driver</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajprofil">API ajprofil</h2>
+    <p>Endpoint: api-ajprofil.php</p>
+    <p>Table: ajprofil</p>
+    <p>Image Folder: img-profil/</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data profil driver</p>
+    <p>URL: api-ajprofil.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID profil</li>
+        <li>kode_driver (optional) - Kode driver</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajprofil.php?kode_driver=AJD20251024001</p>
+    <p>Response akan include img_url dengan full URL ke gambar profil</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data profil driver</p>
+    <p>URL: api-ajprofil.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_driver</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>img - Nama file gambar</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data profil driver</p>
+    <p>URL: api-ajprofil.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_driver</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>img - Nama file gambar baru</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data profil driver</p>
+    <p>URL: api-ajprofil.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_driver</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajverifikasi">API ajverifikasi</h2>
+    <p>Endpoint: api-ajverifikasi.php</p>
+    <p>Table: ajverifikasi</p>
+    <p>Image Folder: img-verifikasi/</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data verifikasi driver</p>
+    <p>URL: api-ajverifikasi.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID verifikasi</li>
+        <li>kode_driver (optional) - Kode driver</li>
+        <li>limit (optional) - Limit hasil (default: 100)</li>
+        <li>offset (optional) - Offset hasil (default: 0)</li>
+    </ul>
+    <p>Example: api-ajverifikasi.php?kode_driver=AJD20251024001</p>
+    <p>Response akan include URL untuk semua foto verifikasi:</p>
+    <ul>
+        <li>foto_wajah_url</li>
+        <li>foto_ktp_url</li>
+        <li>foto_tabungan_url</li>
+        <li>foto_kendaraan_url</li>
+    </ul>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data verifikasi driver</p>
+    <p>URL: api-ajverifikasi.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_driver</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama</li>
+        <li>foto_wajah - Nama file foto wajah</li>
+        <li>foto_ktp - Nama file foto KTP</li>
+        <li>foto_tabungan - Nama file foto tabungan</li>
+        <li>foto_kendaraan - Nama file foto kendaraan</li>
+        <li>status_verifikasi</li>
+        <li>catatan</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data verifikasi driver</p>
+    <p>URL: api-ajverifikasi.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_driver</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama</li>
+        <li>foto_wajah</li>
+        <li>foto_ktp</li>
+        <li>foto_tabungan</li>
+        <li>foto_kendaraan</li>
+        <li>status_verifikasi</li>
+        <li>catatan</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data verifikasi driver</p>
+    <p>URL: api-ajverifikasi.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id atau kode_driver</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="ajvehicle_types">API ajvehicle_types</h2>
+    <p>Endpoint: api-ajvehicle_types.php</p>
+    <p>Table: ajvehicle_types</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data jenis kendaraan</p>
+    <p>URL: api-ajvehicle_types.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID jenis kendaraan</li>
+        <li>kode_unit (optional) - Kode unit</li>
+        <li>is_active (optional) - Status aktif (1 atau 0)</li>
+    </ul>
+    <p>Example: api-ajvehicle_types.php</p>
+    <p>Example: api-ajvehicle_types.php?id=1</p>
+    <p>Example: api-ajvehicle_types.php?kode_unit=SPD_MOTOR</p>
+    <p>Example: api-ajvehicle_types.php?is_active=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data jenis kendaraan baru</p>
+    <p>URL: api-ajvehicle_types.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>kode_unit</li>
+        <li>jenis_kendaraan</li>
+        <li>kapasitas_penumpang</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>is_active (default: 1)</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data jenis kendaraan</p>
+    <p>URL: api-ajvehicle_types.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>kode_unit</li>
+        <li>jenis_kendaraan</li>
+        <li>kapasitas_penumpang</li>
+        <li>is_active</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data jenis kendaraan</p>
+    <p>URL: api-ajvehicle_types.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2>Response Format</h2>
+    <p>Semua response menggunakan format JSON dengan struktur:</p>
+    <pre>
+{
+    "status": "success" atau "error",
+    "message": "Pesan response",
+    "data": {...} atau [...],
+    "count": jumlah data (untuk GET list)
+}
+    </pre>
+    
+    <h2>Error Codes</h2>
+    <ul>
+        <li>200 - Success</li>
+        <li>201 - Created</li>
+        <li>400 - Bad Request</li>
+        <li>404 - Not Found</li>
+        <li>405 - Method Not Allowed</li>
+        <li>500 - Internal Server Error</li>
+    </ul>
+    
+</body>
+</html>
+

@@ -1,0 +1,22 @@
+[10-Sep-2025 10:29:48 Asia/Jakarta] PHP Warning:  session_start(): Cannot start session when headers already sent in /home/ranj7473/public_html/antarjemput.id/driver/daftarberhasil.php on line 349
+[10-Sep-2025 10:32:54 Asia/Jakarta] PHP Warning:  session_start(): Cannot start session when headers already sent in /home/ranj7473/public_html/antarjemput.id/driver/daftarberhasil.php on line 349
+[10-Sep-2025 18:52:57 Asia/Jakarta] PHP Notice:  Undefined index: nama in /home/ranj7473/public_html/antarjemput.id/driver/proses.php on line 104
+[10-Sep-2025 18:52:57 Asia/Jakarta] PHP Notice:  Undefined index: telepon in /home/ranj7473/public_html/antarjemput.id/driver/proses.php on line 105
+[10-Sep-2025 18:52:57 Asia/Jakarta] PHP Notice:  Undefined index: jenis_kendaraan in /home/ranj7473/public_html/antarjemput.id/driver/proses.php on line 106
+[10-Sep-2025 18:52:57 Asia/Jakarta] PHP Notice:  Undefined index: nomor_unit in /home/ranj7473/public_html/antarjemput.id/driver/proses.php on line 107
+[11-Sep-2025 22:16:32 Asia/Jakarta] PHP Notice:  Undefined variable: conn in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 29
+[11-Sep-2025 22:16:32 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Call to a member function prepare() on null in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php:29
+Stack trace:
+#0 {main}
+  thrown in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 29
+[15-Sep-2025 11:51:08 Asia/Jakarta] PHP Notice:  Undefined index: driver_nama in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 26
+[15-Sep-2025 17:48:21 Asia/Jakarta] PHP Notice:  Undefined index: akun_verifikasi in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 28
+[15-Sep-2025 18:24:41 Asia/Jakarta] PHP Notice:  Undefined index: akun_verifikasi in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 28
+[15-Sep-2025 18:26:15 Asia/Jakarta] PHP Notice:  Undefined index: akun_verifikasi in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 28
+[15-Sep-2025 18:27:44 Asia/Jakarta] PHP Notice:  Undefined index: akun_verifikasi in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 28
+[15-Sep-2025 18:33:22 Asia/Jakarta] PHP Notice:  Trying to get property 'num_rows' of non-object in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 46
+[15-Sep-2025 18:33:22 Asia/Jakarta] PHP Notice:  Undefined variable: akun_verifikasi in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 1014
+[15-Sep-2025 18:36:41 Asia/Jakarta] PHP Fatal error:  Uncaught Error: Call to a member function bind_param() on bool in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php:33
+Stack trace:
+#0 {main}
+  thrown in /home/ranj7473/public_html/antarjemput.id/driver/dashboard.php on line 33

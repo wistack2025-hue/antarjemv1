@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Landing Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        ul {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #bdc3c7;
+            margin: 30px 0;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Landing Documentation</h1>
+    <p>Base URL: https://leadapiv2.antarjemput.id/api-landing/</p>
+    
+    <h2>Table of Contents</h2>
+    <ul>
+        <li><a href="#landinghero">API landinghero</a></li>
+        <li><a href="#landingimgheader">API landingimgheader</a></li>
+        <li><a href="#landingkeunggulan">API landingkeunggulan</a></li>
+        <li><a href="#landinglayanan">API landinglayanan</a></li>
+        <li><a href="#landinglayananhotel">API landinglayananhotel</a></li>
+        <li><a href="#landinglayanandriver">API landinglayanandriver</a></li>
+        <li><a href="#landingfooter">API landingfooter</a></li>
+        <li><a href="#landingadmin">API landingadmin</a></li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landinghero">API landinghero</h2>
+    <p>Endpoint: api-landinghero.php</p>
+    <p>Table: landinghero</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data hero landing</p>
+    <p>URL: api-landinghero.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID hero</li>
+    </ul>
+    <p>Example: api-landinghero.php</p>
+    <p>Example: api-landinghero.php?id=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data hero landing baru</p>
+    <p>URL: api-landinghero.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>judul</li>
+        <li>keterangan</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data hero landing</p>
+    <p>URL: api-landinghero.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>judul</li>
+        <li>keterangan</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data hero landing</p>
+    <p>URL: api-landinghero.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landingimgheader">API landingimgheader</h2>
+    <p>Endpoint: api-landingimgheader.php</p>
+    <p>Table: landingimgheader</p>
+    <p>Image Folder: img-hero/</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data image header landing</p>
+    <p>URL: api-landingimgheader.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID image header</li>
+    </ul>
+    <p>Example: api-landingimgheader.php</p>
+    <p>Example: api-landingimgheader.php?id=1</p>
+    <p>Response akan include img_url dengan full URL ke gambar</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data image header baru</p>
+    <p>URL: api-landingimgheader.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>img - Nama file gambar</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data image header</p>
+    <p>URL: api-landingimgheader.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+        <li>img - Nama file gambar baru</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data image header</p>
+    <p>URL: api-landingimgheader.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landingkeunggulan">API landingkeunggulan</h2>
+    <p>Endpoint: api-landingkeunggulan.php</p>
+    <p>Table: landingkeunggulan</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data keunggulan landing</p>
+    <p>URL: api-landingkeunggulan.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID keunggulan</li>
+    </ul>
+    <p>Example: api-landingkeunggulan.php</p>
+    <p>Example: api-landingkeunggulan.php?id=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data keunggulan baru</p>
+    <p>URL: api-landingkeunggulan.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>nama_keunggulan</li>
+        <li>keterangan</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data keunggulan</p>
+    <p>URL: api-landingkeunggulan.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama_keunggulan</li>
+        <li>keterangan</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data keunggulan</p>
+    <p>URL: api-landingkeunggulan.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landinglayanan">API landinglayanan</h2>
+    <p>Endpoint: api-landinglayanan.php</p>
+    <p>Table: landinglayanan</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data layanan landing</p>
+    <p>URL: api-landinglayanan.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID layanan</li>
+    </ul>
+    <p>Example: api-landinglayanan.php</p>
+    <p>Example: api-landinglayanan.php?id=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data layanan baru</p>
+    <p>URL: api-landinglayanan.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>nama_layanan</li>
+        <li>layanan</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data layanan</p>
+    <p>URL: api-landinglayanan.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama_layanan</li>
+        <li>layanan</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data layanan</p>
+    <p>URL: api-landinglayanan.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landinglayananhotel">API landinglayananhotel</h2>
+    <p>Endpoint: api-landinglayananhotel.php</p>
+    <p>Table: landinglayananhotel</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data layanan hotel</p>
+    <p>URL: api-landinglayananhotel.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID layanan hotel</li>
+    </ul>
+    <p>Example: api-landinglayananhotel.php</p>
+    <p>Example: api-landinglayananhotel.php?id=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data layanan hotel baru</p>
+    <p>URL: api-landinglayananhotel.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>layananhotel</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data layanan hotel</p>
+    <p>URL: api-landinglayananhotel.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+        <li>layananhotel</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data layanan hotel</p>
+    <p>URL: api-landinglayananhotel.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landinglayanandriver">API landinglayanandriver</h2>
+    <p>Endpoint: api-landinglayanandriver.php</p>
+    <p>Table: landinglayanandriver</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data layanan driver</p>
+    <p>URL: api-landinglayanandriver.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID layanan driver</li>
+    </ul>
+    <p>Example: api-landinglayanandriver.php</p>
+    <p>Example: api-landinglayanandriver.php?id=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data layanan driver baru</p>
+    <p>URL: api-landinglayanandriver.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>layanandriver</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data layanan driver</p>
+    <p>URL: api-landinglayanandriver.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+        <li>layanandriver</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data layanan driver</p>
+    <p>URL: api-landinglayanandriver.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landingfooter">API landingfooter</h2>
+    <p>Endpoint: api-landingfooter.php</p>
+    <p>Table: landingfooter</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data footer landing</p>
+    <p>URL: api-landingfooter.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID footer</li>
+    </ul>
+    <p>Example: api-landingfooter.php</p>
+    <p>Example: api-landingfooter.php?id=1</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data footer baru</p>
+    <p>URL: api-landingfooter.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>footer</li>
+    </ul>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data footer</p>
+    <p>URL: api-landingfooter.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+        <li>footer</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data footer</p>
+    <p>URL: api-landingfooter.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2 id="landingadmin">API landingadmin</h2>
+    <p>Endpoint: api-landingadmin.php</p>
+    <p>Table: landingadmin</p>
+    
+    <h3>GET - Read Data</h3>
+    <p>Mendapatkan data admin landing</p>
+    <p>URL: api-landingadmin.php</p>
+    <p>Method: GET</p>
+    <p>Parameters:</p>
+    <ul>
+        <li>id (optional) - ID admin</li>
+        <li>username (optional) - Username admin</li>
+    </ul>
+    <p>Example: api-landingadmin.php</p>
+    <p>Example: api-landingadmin.php?id=1</p>
+    <p>Example: api-landingadmin.php?username=adminkonten</p>
+    <p>Note: Password tidak akan ditampilkan dalam response</p>
+    
+    <h3>POST - Create Data</h3>
+    <p>Menambah data admin baru</p>
+    <p>URL: api-landingadmin.php</p>
+    <p>Method: POST</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>nama_admin</li>
+        <li>username</li>
+        <li>password</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>status (default: 1)</li>
+    </ul>
+    <p>Note: Password akan di-hash menggunakan MD5</p>
+    
+    <h3>PUT - Update Data</h3>
+    <p>Update data admin</p>
+    <p>URL: api-landingadmin.php</p>
+    <p>Method: PUT</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    <p>Optional Fields:</p>
+    <ul>
+        <li>nama_admin</li>
+        <li>username</li>
+        <li>password (akan di-hash MD5)</li>
+        <li>status</li>
+    </ul>
+    
+    <h3>DELETE - Delete Data</h3>
+    <p>Hapus data admin</p>
+    <p>URL: api-landingadmin.php</p>
+    <p>Method: DELETE</p>
+    <p>Content-Type: application/json</p>
+    <p>Required Fields:</p>
+    <ul>
+        <li>id</li>
+    </ul>
+    
+    <hr>
+    
+    <h2>Response Format</h2>
+    <p>Semua response menggunakan format JSON dengan struktur:</p>
+    <pre>
+{
+    "status": "success" atau "error",
+    "message": "Pesan response",
+    "data": {...} atau [...],
+    "count": jumlah data (untuk GET list)
+}
+    </pre>
+    
+    <h2>Error Codes</h2>
+    <ul>
+        <li>200 - Success</li>
+        <li>201 - Created</li>
+        <li>400 - Bad Request</li>
+        <li>404 - Not Found</li>
+        <li>405 - Method Not Allowed</li>
+        <li>500 - Internal Server Error</li>
+    </ul>
+    
+</body>
+</html>
+
